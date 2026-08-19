@@ -223,13 +223,11 @@ include '../querys/queryMostrarProductos.php';
                                         <i class="fa-solid fa-pen"></i>
 
                                     </a>
-
-                                    <a href="producto-estado.php?id=<?php echo $row['id']; ?>" class="btn-action warning">
-
+                                    <a href="producto-estado.php?id=<?php echo $row['id']; ?>"
+                                        class="btn-action <?php echo ($row['estado'] == 1) ? 'btn-warning' : 'btn-success'; ?>"
+                                        onclick="return confirm('¿Desea cambiar el estado del producto?');">
                                         <i class="fa-solid fa-power-off"></i>
-
                                     </a>
-
                                 </div>
 
                             </td>
@@ -277,7 +275,8 @@ include '../querys/queryMostrarProductos.php';
 
             $('#tablaProductos').DataTable({
 
-                responsive: true,
+                responsive: false,
+                scrollX: true,
 
                 language: {
 
